@@ -93,7 +93,7 @@ export function exportStudyPlanPdf(
     head: [['Code', 'Unit Title', 'Date', 'Time', 'Study Hrs', 'Venue', 'Invigilator / Chief']],
     body: sortedExams.map((exam) => [
       exam.code,
-      exam.title,
+      `${exam.title}${exam.proctored ? ' (+proctored)' : ''}`,
       formatShortDate(exam.date),
       formatTimeRange(exam.startTime, exam.endTime),
       exam.studyHoursTarget ? `${exam.studyHoursTarget} h` : '—',

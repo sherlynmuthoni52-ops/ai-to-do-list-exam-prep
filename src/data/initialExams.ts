@@ -68,7 +68,8 @@ export const CALM_COLORS: Record<ExamColorKey, CalmColorStyle> = {
 };
 
 export const ACADEMIC_PROFILE = {
-  program: 'Bachelor of IT, Africa International University',
+  semester: 'End of Semester 1 2026/2027',
+  program: 'End of Semester 1 2026/2027 · Bachelor of IT, Africa International University',
   goal: "Goal: A's and B's in all 6 units · Daily 7:00 AM – 11:00 PM",
   classCutoffDate: '2026-12-04',
 };
@@ -172,7 +173,8 @@ export const EXAM_DAY_CHECKLIST = [
   'Calculator (only if the unit allows it)',
   'Water bottle',
   'Confirm the venue on the notice board or student portal the day before',
-  'Arrive 30 minutes early; read all instructions, plan time per question, and do not discuss the paper between exams',
+  'For +proctored exams (UCC122, UCC222): test webcam, mic, browser, internet connection & quiet room 30 mins early',
+  'Arrive or log in 30 minutes early; read all instructions, plan time per question, and do not discuss the paper between exams',
 ];
 
 export function createOfficialExams(): Exam[] {
@@ -306,6 +308,7 @@ export function createOfficialExams(): Exam[] {
       chiefInvigilator: 'Prof. Niceta Ireri',
       color: 'indigo',
       studyHoursTarget: 24,
+      proctored: true,
       tasks: [
         {
           id: 't-ucc122-notes',
@@ -384,6 +387,7 @@ export function createOfficialExams(): Exam[] {
       chiefInvigilator: 'Dr. Francisca Ngala',
       color: 'sky',
       studyHoursTarget: 17,
+      proctored: true,
       tasks: [
         {
           id: 't-ucc222-1',

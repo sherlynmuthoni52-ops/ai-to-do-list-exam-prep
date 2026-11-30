@@ -148,6 +148,11 @@ export function PdfPlanPreview({
                     </td>
                     <td className="py-3 pr-4 text-slate-800 dark:text-slate-200 min-w-[190px]">
                       {exam.title}
+                      {exam.proctored && (
+                        <span className="ml-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300">
+                          +proctored
+                        </span>
+                      )}
                     </td>
                     <td className="py-3 pr-4 text-slate-700 dark:text-slate-300 tabular-nums whitespace-nowrap">
                       {formatShortDate(exam.date)}

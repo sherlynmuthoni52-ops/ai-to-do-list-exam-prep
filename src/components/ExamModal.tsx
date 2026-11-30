@@ -30,6 +30,7 @@ export function ExamModal({
   const [invigilator, setInvigilator] = useState('');
   const [chiefInvigilator, setChiefInvigilator] = useState('');
   const [color, setColor] = useState<ExamColorKey>('teal');
+  const [proctored, setProctored] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   useEffect(() => {
@@ -45,6 +46,7 @@ export function ExamModal({
       setInvigilator(editingExam.invigilator);
       setChiefInvigilator(editingExam.chiefInvigilator);
       setColor(editingExam.color);
+      setProctored(Boolean(editingExam.proctored));
     } else {
       setCode('');
       setTitle('');
@@ -55,6 +57,7 @@ export function ExamModal({
       setInvigilator('');
       setChiefInvigilator('');
       setColor('teal');
+      setProctored(false);
     }
   }, [isOpen, editingExam]);
 
@@ -74,6 +77,7 @@ export function ExamModal({
         invigilator: invigilator.trim(),
         chiefInvigilator: chiefInvigilator.trim(),
         color,
+        proctored,
       },
       editingExam?.id
     );
@@ -198,6 +202,18 @@ export function ExamModal({
               />
             </label>
           </div>
+
+          <label className="min-h-[44px] flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 px-3.5 py-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={proctored}
+              onChange={(e) => setProctored(e.target.checked)}
+              className="w-5 h-5 accent-teal-700 dark:accent-teal-400 rounded cursor-pointer"
+            />
+            <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
+              Proctored exam (+proctored online/monitored sitting)
+            </span>
+          </label>
 
           <div>
             <span className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">

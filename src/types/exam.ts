@@ -25,6 +25,7 @@ export interface Exam {
   chiefInvigilator: string;
   color: ExamColorKey;
   studyHoursTarget?: number;
+  proctored?: boolean;
   tasks: StudyTask[];
 }
 

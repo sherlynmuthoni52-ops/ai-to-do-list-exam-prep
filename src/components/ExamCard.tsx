@@ -91,6 +91,14 @@ export function ExamCard({
               <span className="tabular-nums">
                 {formatTimeRange(exam.startTime, exam.endTime)}
               </span>
+              {exam.proctored && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-indigo-700 dark:text-indigo-300 font-semibold">
+                    Proctored
+                  </span>
+                </>
+              )}
               {hasSameDayExam && (
                 <>
                   <span aria-hidden="true">·</span>

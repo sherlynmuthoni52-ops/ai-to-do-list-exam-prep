@@ -1297,8 +1297,12 @@ export function buildDailySchedule(
           pushBlock(
             '08:30',
             morningExam.startTime,
-            'Travel and settle at the venue',
-            `Arrive 30 minutes early${morningExam.venue ? ` · Venue: ${morningExam.venue}` : ' · Confirm venue on notice board/portal'}`,
+            morningExam.proctored
+              ? 'Proctored setup: test webcam, mic, internet & quiet room'
+              : 'Travel and settle at the venue',
+            morningExam.proctored
+              ? 'Log in 30 minutes early; keep Student ID & exam card beside you'
+              : `Arrive 30 minutes early${morningExam.venue ? ` · Venue: ${morningExam.venue}` : ' · Confirm venue on notice board/portal'}`,
             'routine'
           );
         }
@@ -1306,7 +1310,7 @@ export function buildDailySchedule(
       pushBlock(
         morningExam.startTime,
         morningExam.endTime,
-        `EXAM: ${morningExam.code} — ${morningExam.title}`,
+        `EXAM: ${morningExam.code} — ${morningExam.title}${morningExam.proctored ? ' (+proctored)' : ''}`,
         `Invigilator: ${morningExam.invigilator || 'TBA'} · Chief: ${morningExam.chiefInvigilator || 'TBA'}${morningExam.venue ? ` · Venue: ${morningExam.venue}` : ''}`,
         'exam',
         morningExam.id,
@@ -1356,14 +1360,20 @@ export function buildDailySchedule(
       pushBlock(
         '13:30',
         afternoonExam.startTime,
-        'Light lunch, travel and settle at the venue',
-        afternoonExam.venue ? `Venue: ${afternoonExam.venue}` : 'Confirm venue & arrive early',
+        afternoonExam.proctored
+          ? 'Proctored setup: test webcam, mic, internet & quiet room'
+          : 'Light lunch, travel and settle at the venue',
+        afternoonExam.proctored
+          ? 'Log in 30 minutes early; verify browser & Student ID'
+          : afternoonExam.venue
+            ? `Venue: ${afternoonExam.venue}`
+            : 'Confirm venue & arrive early',
         'routine'
       );
       pushBlock(
         afternoonExam.startTime,
         afternoonExam.endTime,
-        `EXAM: ${afternoonExam.code} — ${afternoonExam.title}`,
+        `EXAM: ${afternoonExam.code} — ${afternoonExam.title}${afternoonExam.proctored ? ' (+proctored)' : ''}`,
         `Invigilator: ${afternoonExam.invigilator || 'TBA'} · Chief: ${afternoonExam.chiefInvigilator || 'TBA'}${afternoonExam.venue ? ` · Venue: ${afternoonExam.venue}` : ''}`,
         'exam',
         afternoonExam.id,
@@ -1382,14 +1392,20 @@ export function buildDailySchedule(
       pushBlock(
         '13:30',
         afternoonExam.startTime,
-        'Travel and settle at the venue',
-        afternoonExam.venue ? `Venue: ${afternoonExam.venue}` : 'Arrive early & confirm venue',
+        afternoonExam.proctored
+          ? 'Proctored setup: test webcam, mic, internet & quiet room'
+          : 'Travel and settle at the venue',
+        afternoonExam.proctored
+          ? 'Log in 30 minutes early; verify browser & Student ID'
+          : afternoonExam.venue
+            ? `Venue: ${afternoonExam.venue}`
+            : 'Arrive early & confirm venue',
         'routine'
       );
       pushBlock(
         afternoonExam.startTime,
         afternoonExam.endTime,
-        `EXAM: ${afternoonExam.code} — ${afternoonExam.title}`,
+        `EXAM: ${afternoonExam.code} — ${afternoonExam.title}${afternoonExam.proctored ? ' (+proctored)' : ''}`,
         `Invigilator: ${afternoonExam.invigilator || 'TBA'} · Chief: ${afternoonExam.chiefInvigilator || 'TBA'}${afternoonExam.venue ? ` · Venue: ${afternoonExam.venue}` : ''}`,
         'exam',
         afternoonExam.id,

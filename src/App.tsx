@@ -34,7 +34,8 @@ import {
   spreadExamsAcrossDates,
 } from './utils/scheduleGenerator';
 
-const STORAGE_EXAMS_KEY = 'calmprep_exams_v2';
+const STORAGE_EXAMS_KEY = 'calmprep_exams_v3';
+const LEGACY_EXAMS_V2_KEY = 'calmprep_exams_v2';
 const STORAGE_BLOCK_DONE_KEY = 'calmprep_block_done_v1';
 const STORAGE_BLOCK_NOTES_KEY = 'calmprep_block_notes_v1';
 const STORAGE_DAILY_GOALS_KEY = 'calmprep_daily_goals_v1';
@@ -78,10 +79,22 @@ function playSoftChime() {
 function loadStoredExams(): Exam[] {
   try {
     const raw = localStorage.getItem(STORAGE_EXAMS_KEY);
-    if (!raw) return createOfficialExams();
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      return parsed;
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    }
+    const legacyRaw = localStorage.getItem(LEGACY_EXAMS_V2_KEY);
+    if (legacyRaw) {
+      const legacyParsed = JSON.parse(legacyRaw);
+      if (Array.isArray(legacyParsed) && legacyParsed.length > 0) {
+        return legacyParsed.map((exam: Exam) =>
+          exam.code === 'UCC122' || exam.code === 'UCC222'
+            ? { ...exam, proctored: true }
+            : exam
+        );
+      }
     }
     return createOfficialExams();
   } catch {
@@ -621,7 +634,7 @@ export default function App() {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-1.5 max-w-2xl">
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white [text-wrap:balance]">
-                December 2026 Examination Planner
+                {ACADEMIC_PROFILE.semester} Exam Planner
               </h1>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
                 {ACADEMIC_PROFILE.program} · {sortedExams.length} units ·{' '}
